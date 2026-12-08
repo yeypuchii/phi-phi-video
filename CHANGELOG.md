@@ -2,6 +2,12 @@
 
 All the changes to phi-phi-video that a user can see. The format is from https://keepachangelog.com.
 
+## [Unreleased]
+
+### Added
+
+- Test the frame count, hold colour, loudness and true peak of the media from `prep.py`.
+
 ## [0.1.0] - 2026-12-08
 
 The first public release.

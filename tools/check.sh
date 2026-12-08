@@ -56,6 +56,13 @@ for c in "$TMP"/repo/channels/*/; do
   ok "new.sh $name"
 done
 
+# Test picture and sound when the media tools are available.
+if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
+  python3 -I -B tools/test/test_prep.py && ok "prep.py picture and sound" || fail "prep.py picture and sound"
+else
+  echo "skip  prep.py picture and sound (needs ffmpeg and ffprobe)"
+fi
+
 # 6. no keys, tokens or private home paths in the files
 PAT='(sk-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{10,}|AKIA[0-9A-Z]{16}|gh[opsu]_[A-Za-z0-9]{30,}|xox[abp]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|/Users/[A-Za-z0-9._-]+/|/home/[a-z][a-z0-9._-]*/)'
 grep -v -E '\.(woff2|png|jpg|ico)$' "$TMP/files" | grep -v '^tools/check.sh$' | while IFS= read -r f; do
