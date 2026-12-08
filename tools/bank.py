@@ -63,9 +63,9 @@ WINDOW = 4             # frames (seconds) in one moment window of a video
 # ---------------------------------------------------------------- small helpers
 
 def out(cmd, check=True):
-    if not shutil.which(str(cmd[0])):              # macOS tools (sips, pmset, memory_pressure) are not on Linux
+    if not shutil.which(str(cmd[0])):
         if check:
-            raise RuntimeError(f"{cmd[0]} is not installed. The content bank uses it on macOS (docs/content-bank.md).")
+            raise RuntimeError(f"{cmd[0]} is not installed or not available on this system.")
         return ""
     r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True)
     if check and r.returncode:
@@ -223,16 +223,28 @@ def probe_video(p):
 
 
 def open_photo(p):
-    """A picture the right way up. sips reads what Pillow cannot (HEIC, DNG)."""
+    """Open a picture, using pillow-heif on Linux and sips on macOS."""
     from PIL import Image, ImageOps
+
+    if sys.platform.startswith("linux"):
+        try:
+            import pillow_heif
+            pillow_heif.register_heif_opener()
+        except ImportError:
+            pass
+
     try:
         im = Image.open(p)
         im.load()
     except Exception:
-        with tempfile.TemporaryDirectory() as td:
-            out(["sips", "-s", "format", "jpeg", p, "--out", f"{td}/c.jpg"])
-            im = Image.open(f"{td}/c.jpg")
-            im.load()
+        if sys.platform == "darwin":
+            with tempfile.TemporaryDirectory() as td:
+                out(["sips", "-s", "format", "jpeg", p, "--out", f"{td}/c.jpg"])
+                im = Image.open(f"{td}/c.jpg")
+                im.load()
+        else:
+            raise
+
     exif = im.getexif()
     return ImageOps.exif_transpose(im).convert("RGB"), exif
 
@@ -246,8 +258,11 @@ def probe_photo(p, preview):
     except Exception:
         taken = None
     if not taken:
-        m = re.search(r"creation: (\S+)", out(["sips", "-g", "creation", p], check=False))
-        taken = m[1] if m and "nil" not in m[1] else None
+        if sys.platform == "darwin":
+            m = re.search(r"creation: (\S+)", out(["sips", "-g", "creation", p], check=False))
+            taken = m[1] if m and "nil" not in m[1] else None
+        else:
+            taken = dt.datetime.fromtimestamp(Path(p).stat().st_mtime).strftime("%Y:%m:%d %H:%M:%S")
     device = " ".join(str(x).strip() for x in (exif.get(0x010F), exif.get(0x0110)) if x) or None
     im.thumbnail((1280, 1280))
     im.save(preview, quality=85)
@@ -889,9 +904,11 @@ def cmd_use(a):
         src = BANK / it["file"]
         dest = piece / a.dir
         dest.mkdir(parents=True, exist_ok=True)
-        if src.suffix.lower() in NOT_FOR_BROWSER:        # the page cannot show HEIC: give a JPEG
+        if src.suffix.lower() in NOT_FOR_BROWSER:
             dst = dest / (src.stem + ".jpg")
-            out(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "92", src, "--out", dst])
+            from PIL import Image
+            with Image.open(src) as im:
+                im.convert("RGB").save(dst, "JPEG", quality=92)
         else:
             dst = dest / src.name
             if not dst.exists():                          # an APFS clone: no more disk space, and a separate file
@@ -1022,6 +1039,17 @@ def cmd_reindex(a):
 
 
 def mem_free_pct():
+    if sys.platform.startswith("linux"):
+        try:
+            meminfo = Path("/proc/meminfo").read_text()
+            total = re.search(r"MemTotal:\s+(\d+)", meminfo)
+            available = re.search(r"MemAvailable:\s+(\d+)", meminfo)
+            if total and available and int(total[1]) > 0:
+                return int(int(available[1]) * 100 / int(total[1]))
+        except (OSError, ValueError):
+            pass
+        return None
+
     m = re.search(r"free percentage:\s*(\d+)%", out(["memory_pressure", "-Q"], check=False))
     return int(m[1]) if m else None
 
@@ -1087,8 +1115,26 @@ def cmd_index(a):
             print("The index is complete for the filed items. There is no work.")
             return
         problems = []
-        if shutil.which("pmset") and "AC Power" not in out(["pmset", "-g", "batt"], check=False):
-            problems.append("The Mac is on battery. Connect the charger.")
+        if sys.platform == "darwin":
+            if shutil.which("pmset") and "AC Power" not in out(["pmset", "-g", "batt"], check=False):
+                problems.append("The Mac is on battery. Connect the charger.")
+        elif sys.platform.startswith("linux"):
+            power_supplies = Path("/sys/class/power_supply")
+            if power_supplies.exists():
+                supplies = list(power_supplies.iterdir())
+                has_battery = any(
+                    (p / "type").exists() and (p / "type").read_text().strip() == "Battery"
+                    for p in supplies
+                )
+                external_power = any(
+                    (p / "type").exists()
+                    and (p / "type").read_text().strip() in ("Mains", "USB", "USB_C", "Wireless")
+                    and (p / "online").exists()
+                    and (p / "online").read_text().strip() == "1"
+                    for p in supplies
+                )
+                if has_battery and not external_power:
+                    problems.append("The system is on battery. Connect the charger.")
         free = mem_free_pct()
         if free is not None and free < MIN_MEMORY_PCT:
             problems.append(f"Only {free}% of the memory is free (minimum {MIN_MEMORY_PCT}%). Close some apps.")

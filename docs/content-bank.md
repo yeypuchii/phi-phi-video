@@ -16,6 +16,18 @@ sh tools/bank.sh index --until 07:00                    # at night: the vectors
 sh tools/bank.sh find "hands make tea" --shape vertical
 sh tools/bank.sh use <id> channels/<channel>/<piece> --at 0:02-0:09
 ```
+## Linux support
+
+The content bank supports macOS and Linux.
+
+On Linux, install these system dependencies before setup:
+- Python 3.12
+- `uv`
+- `ffmpeg`
+
+Then run `sh tools/bank.sh setup` to install the Python packages, including `pillow-heif` for HEIC photos.
+
+The tool reads memory information from `/proc/meminfo` and checks battery status through `/sys/class/power_supply`. Photo conversion uses Pillow.
 
 ## Commands
 
