@@ -1,0 +1,9 @@
+# The Python packages of the content bank tool (tools/bank.py). Install: sh tools/bank.sh setup
+# These versions passed the test of 2026-11-25 on the M1 Pro (EmbeddingGemma 2, text and picture).
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.24.1
+sentence-transformers==6.3.0
+huggingface-hub==2.4.0
+pillow==13.0.0
+numpy==2.5.5

@@ -1,0 +1,4 @@
+# The audio venv of the film kit (README.md, "Setup"). audio.ts makes it on first use:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+numpy==2.5.3
+scipy==1.18.1

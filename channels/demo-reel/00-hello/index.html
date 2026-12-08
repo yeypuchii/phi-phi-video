@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  "Hello" · the example piece of phi-phi-video · brand: studio (brands/studio/README.md).
+  It needs no footage and no keys. Build it from the top folder of the repo:
+      sh channels/demo-reel/00-hello/build.sh
+  Timeline (s), the same numbers as prep.py:
+      0.0 – 4.5   a title (letters), a line (words), a subtitle that lights word by word
+      4.5 – 7.4   a paper card: an eyebrow, a rule, a number on a spring, a light sweep
+      7.4 – 10.0  the sign-off opens as a circle with an accent ring: a line, the logo, the URL
+  Each attribute here is in docs/motion.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hello</title>
+<link rel="stylesheet" href="brand/theme.css">
+<style>
+  html, body { margin: 0; background: #0F1114; }
+  #stage { position: relative; overflow: hidden; background: #0F1114; }
+  #cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .type { position: absolute; inset: 0; z-index: 1000; pointer-events: none; }
+
+  .title { position: absolute; left: 96px; right: 96px; top: 560px; text-align: center; margin: 0;
+    font: 400 190px/1 var(--pp-display); color: var(--pp-light); letter-spacing: -0.01em; }
+  #stage .pp-lines.mid { bottom: auto; top: 820px; text-align: center; z-index: 1; }
+  #stage .pp-subtitle { --pp-bottom: 440px; }
+
+  #card { z-index: 2000; }
+  #card .pp-box { justify-content: center; }
+  .rule { height: 3px; width: 240px; margin: 28px 0 40px; background: var(--pp-accent-deep);
+    transform-origin: left; transform: scaleX(var(--draw, 0)); }
+  .big { font: 400 260px/1 var(--pp-display); color: var(--pp-ink); transform-origin: left bottom; }
+  .big small { font-size: 90px; color: var(--pp-accent-deep); }
+
+  #signoff { z-index: 4000; }
+  #stage .pp-signoff { --pp-bottom: 440px; --pp-logo-cap: 76px; }
+  #stage .pp-signoff__line { margin-top: 0; margin-bottom: 84px; font: 400 66px/1.2 var(--pp-display);
+    color: var(--pp-light); text-wrap: balance; }
+  #stage .pp-signoff__url { font-size: 34px; }
+  #ring { position: absolute; inset: 0; z-index: 4001; pointer-events: none; overflow: visible; }
+  #ring circle { fill: none; stroke: var(--pp-accent); stroke-linecap: round; }
+  #ring .glow { stroke-width: 14; opacity: .14; filter: blur(5px); }
+  #ring .edge { stroke-width: 3; }
+</style>
+</head>
+<body>
+<div id="stage" class="studio studio--reel">
+  <video id="cut" src="media/cut.mp4" muted playsinline preload="auto"></video>
+
+  <div class="type">
+    <!-- 0.2 s: the title, letter by letter -->
+    <h1 class="title" data-split="letters" data-at="0.2" data-show="0,4.4,0.3">phi-phi</h1>
+
+    <!-- 1.0 s: a line, word by word; one accent word -->
+    <div class="pp-lines pp-lines--center mid" data-show="0.9,4.4,0.3">
+      <p data-split="words" data-at="1.0">Video, written as <em>code</em>.</p>
+    </div>
+
+    <!-- 2.0 s: a subtitle; each word lights at its data-w (cues.mjs writes these from a transcript) -->
+    <p class="pp-subtitle" data-cue="2.0,4.4"><span class="w" data-w="2.0">Each</span> <span class="w" data-w="2.25">frame</span> <span class="w" data-w="2.5">comes</span> <span class="w" data-w="2.7">from</span> <span class="w" data-w="2.9">the</span> <span class="w" data-w="3.05">clock</span></p>
+
+    <!-- 4.5 s: a paper card wipes open; the rule draws; the number pops on a spring; a light sweeps across -->
+    <div class="pp-card pp-card--paper" id="card" data-wipe="4.5,0.7" data-show="4.5,7.6,0.01">
+      <div class="pp-box">
+        <div class="pp-eyebrow" data-split="words" data-at="4.9">The render</div>
+        <div class="rule" data-rule="5.1"></div>
+        <div class="big" data-pop="5.4">30<small> fps</small></div>
+        <div class="pp-lines pp-lines--said" data-rise="5.9">frame-exact, from HTML</div>
+      </div>
+      <div data-sheen="6.3"></div>
+    </div>
+
+    <!-- 7.4 s: the sign-off -->
+    <div class="pp-card" id="signoff" data-iris="7.4,0.8,540,960">
+      <div class="pp-signoff">
+        <div class="pp-signoff__line" data-split="words" data-at="7.8" data-stagger="0.09">Make your own.</div>
+        <img class="pp-logo" data-focus="8.4" src="brand/logo/logo-light.svg" alt="phi-phi">
+        <div class="pp-signoff__url" data-wipe="8.8,0.6">github.com/yeypuchii/phi-phi-video</div>
+      </div>
+    </div>
+    <svg id="ring" data-ring="signoff" viewBox="0 0 1080 1920" width="1080" height="1920">
+      <circle class="glow" r="0"/><circle class="edge" r="0"/>
+    </svg>
+  </div>
+</div>
+
+<script src="motion.js"></script>
+<script>
+  // Motion that only this page has: a slow push-in on the title from the clock
+  const title = document.querySelector('.title');
+  Motion.on(t => { title.style.transform = `scale(${1 + 0.05 * Motion.ease.cubicOut(Motion.seg(t, 0, 4.4))})`; });
+</script>
+</body>
+</html>

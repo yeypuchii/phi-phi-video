@@ -1,0 +1,16 @@
+{
+  "text": "Hello and welcome. This is a test of the cue tool, with two sentences and a pause.",
+  "chunks": [
+    { "text": "Hello and welcome.", "timestamp": [0.2, 1.4], "words": [
+      { "text": "Hello", "timestamp": [0.2, 0.55] }, { "text": "and", "timestamp": [0.6, 0.75] },
+      { "text": "welcome.", "timestamp": [0.8, 1.4] } ] },
+    { "text": "This is a test of the cue tool, with two sentences and a pause.", "timestamp": [2.6, 6.1], "words": [
+      { "text": "This", "timestamp": [2.6, 2.8] }, { "text": "is", "timestamp": [2.82, 2.95] },
+      { "text": "a", "timestamp": [2.97, 3.02] }, { "text": "test", "timestamp": [3.05, 3.4] },
+      { "text": "of", "timestamp": [3.42, 3.55] }, { "text": "the", "timestamp": [3.57, 3.68] },
+      { "text": "cue", "timestamp": [3.7, 3.95] }, { "text": "tool,", "timestamp": [3.97, 4.3] },
+      { "text": "with", "timestamp": [4.5, 4.66] }, { "text": "two", "timestamp": [4.68, 4.88] },
+      { "text": "sentences", "timestamp": [4.9, 5.4] }, { "text": "and", "timestamp": [5.42, 5.55] },
+      { "text": "a", "timestamp": [5.57, 5.62] }, { "text": "pause.", "timestamp": [5.65, 6.1] } ] }
+  ]
+}

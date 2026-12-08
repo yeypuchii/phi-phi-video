@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tools/check.sh
+        run: sh tools/check.sh
+
+  render:
+    name: Build the example piece
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install the renderer
+        run: npm ci || npm install
+      - name: Install the headless browser and its system libraries
+        run: |
+          npx openedit install-browser
+          sudo env "PATH=$PATH" npx playwright-core install-deps chromium-headless-shell
+      - name: Build channels/demo-reel/00-hello
+        run: sh channels/demo-reel/00-hello/build.sh
+      - name: Check the frame count
+        run: |
+          n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 channels/demo-reel/00-hello/out/00-hello.mp4)
+          echo "frames: $n"
+          test "$n" -eq 300
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 00-hello
+          path: channels/demo-reel/00-hello/out/00-hello.mp4
+
+  film-kit:
+    name: Film kit types
+    runs-on: ubuntu-latest
+    needs: check
+    defaults:
+      run:
+        working-directory: film-kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npx tsc --noEmit

@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+  "{{TITLE}}" · {{WHERE}} · for {{DATE}} · brand: {{BRAND}} (brands/{{BRAND}}/README.md).
+  Timeline (s): write the beats here when you set them. Use the same numbers as prep.py.
+  Footage: media/cut.mp4. Sound: audio/master.wav. prep.py makes both from footage/ (build.sh runs it all).
+  Type is low in the frame (bottom at y 1480), the layout of an organic Reel. For an ad, delete the
+  "organic Reel" block in the style. Then the type goes back to the ad safe zone of the brand.
+
+  Motion: the one in the table of NOTES.md. This page has the expressive motion of motion.js (the data-
+  attributes, listed at the top of motion.js and in docs/motion.md): lines slide up word by word, cues rise in and
+  each word lights when it is said, the sign-off opens as a circle with an accent ring.
+  For the calm motion, use data-rise and cues.mjs --motion calm.
+
+  Lessons in this template (docs/lessons.md):
+  - one <video> only (media/cut.mp4): the renderer seeks every <video> on each frame, so join shots in prep.py
+  - lines in the middle of the frame get z-index, and their block fades from data-show, not from a CSS animation
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="brand/theme.css">
+<style>
+  html, body { margin: 0; background: #0F1114; }
+  #stage { position: relative; overflow: hidden; background: #0F1114; }
+  #cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .type { position: absolute; inset: 0; z-index: 1000; pointer-events: none; }
+  .type > .pp-card { z-index: 2000; }
+
+  /* Lines on the picture, in the middle of the frame. z-index and data-show on the block keep the shade below the words */
+  #stage .pp-lines.mid { bottom: auto; top: 780px; text-align: center; z-index: 1; }
+  #stage .pp-lines.low { bottom: 440px; text-align: center; z-index: 1; --pp-shade: .6; }
+
+  /* organic Reel: all speech low in the frame (bottom at y 1480), and a sign-off that is legible on a phone.
+     For an ad, delete this block. */
+  #stage .pp-subtitle, #stage .pp-voice, #stage .pp-name { --pp-bottom: 440px; }
+  #stage .pp-signoff { --pp-bottom: 440px; --pp-logo-cap: 76px; }
+  #stage .pp-signoff__line { margin-top: 0; margin-bottom: 84px; font: 400 66px/1.2 var(--pp-display);
+    color: var(--pp-light); text-wrap: balance; }
+  #stage .pp-signoff__url { font-size: 34px; }
+  #signoff { z-index: 4000; }
+  /* the accent ring on the edge of the sign-off circle */
+  #ring { position: absolute; inset: 0; z-index: 4001; pointer-events: none; overflow: visible; }
+  #ring circle { fill: none; stroke: var(--pp-accent); stroke-linecap: round; }
+  #ring .glow { stroke-width: 14; opacity: .14; filter: blur(5px); }
+  #ring .edge { stroke-width: 3; }
+</style>
+</head>
+<body>
+<div id="stage" class="studio studio--reel">
+
+  <!-- all the shots, joined by prep.py; the renderer plays it from frame 0 -->
+  <video id="cut" src="media/cut.mp4" muted playsinline preload="auto"></video>
+
+  <div class="type">
+    <!-- the shade below the type; on while there is type on the footage -->
+    <div class="pp-scrim pp-scrim--soft" data-show="0.5,15"></div>
+
+    <!-- a hook on the picture: each word slides up from its mask; the block fades out at 2.6 s -->
+    <div class="pp-lines pp-lines--center mid" data-show="0.3,2.6,0.3">
+      <p data-split="words" data-at="0.3">A line on the <em>picture</em>.</p>
+    </div>
+
+    <!-- the person who talks, one time, for approximately three seconds -->
+    <div class="pp-name" data-cue="3.2,6.2">
+      <span class="pp-name__who" data-split="words" data-at="3.3">Name</span>
+      <span class="pp-name__what">Who they are · City</span>
+    </div>
+
+    <!-- subtitles: paste the output of  node brands/{{BRAND}}/cues.mjs {{CHPATH}}/{{PIECE}}/transcripts/<clip>.json --offset <s>
+         and read each cue against the audio. Each word lights at its data-w -->
+    <p class="pp-subtitle" data-cue="3.3,5.4"><span class="w" data-w="3.3">Words</span> <span class="w" data-w="3.7">as</span> <span class="w" data-w="3.9">they</span> <span class="w" data-w="4.1">were</span> <span class="w" data-w="4.4">said</span></p>
+
+    <!-- a quoted voice in another language: cues.mjs --style voice --who "Name";
+         a speaker of the language checks the translation -->
+    <div class="pp-voice" data-cue="7.0,9.5">
+      <p class="pp-voice__who"><span class="pp-note"></span>Name</p>
+      <p class="pp-voice__said"><span class="w" data-w="7.0">जो</span> <span class="w" data-w="7.4">उन्होंने</span> <span class="w" data-w="8.0">कहा</span></p>
+      <p class="pp-voice__english">What they said</p>
+    </div>
+
+    <!-- the sign-off: the last card. It opens as a circle with an accent ring over the last shot. First the line
+         word by word, then the logo comes into focus, then the URL. Hold it for 2 s or more -->
+    <div class="pp-card" id="signoff" data-iris="15,0.8,540,960">
+      <div class="pp-signoff">
+        <div class="pp-signoff__line" data-split="words" data-at="15.4" data-stagger="0.09">One line that the piece earns.</div>
+        <img class="pp-logo" data-focus="16.0" src="brand/logo/logo-light.svg" alt="Studio">
+        <div class="pp-signoff__url" data-wipe="16.4,0.6">example.com</div>
+      </div>
+    </div>
+    <svg id="ring" data-ring="signoff" viewBox="0 0 1080 1920" width="1080" height="1920">
+      <circle class="glow" r="0"/><circle class="edge" r="0"/>
+    </svg>
+  </div>
+</div>
+
+<script src="motion.js"></script>
+<script>
+  // Motion that only this piece has goes here, from the clock. Two examples:
+  //   a slow push-in on the footage:   const cut = document.getElementById('cut');
+  //     Motion.on(t => { cut.style.transform = `scale(${1 + 0.04 * Motion.seg(t, 0, 15)})`; });
+  //   a whip between two shots: move both with one Motion.spring and set el.style.filter = Motion.blur(px)
+</script>
+</body>
+</html>

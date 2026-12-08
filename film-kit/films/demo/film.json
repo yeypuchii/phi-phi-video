@@ -1,0 +1,5 @@
+{
+  "title": "Film kit demo",
+  "claims": { "required": true, "root": "../.." },
+  "copy": { "forbid": ["—"] }
+}

@@ -1,0 +1,33 @@
+/* The film fonts, from film-kit/node_modules (npm install). Link this file, then
+   kit.css, from the index.html of a film. To use other faces, add their
+   @fontsource packages to package.json, import them here, and name them in
+   BRAND.fonts (brand.js). All of these faces are under the SIL Open Font License. */
+@import url("../node_modules/@fontsource/fraunces/400.css");
+@import url("../node_modules/@fontsource/fraunces/400-italic.css");
+@import url("../node_modules/@fontsource/fraunces/500.css");
+@import url("../node_modules/@fontsource/fraunces/500-italic.css");
+@import url("../node_modules/@fontsource/fraunces/600.css");
+@import url("../node_modules/@fontsource/inter/400.css");
+@import url("../node_modules/@fontsource/inter/400-italic.css");
+@import url("../node_modules/@fontsource/inter/500.css");
+@import url("../node_modules/@fontsource/inter/600.css");
+@import url("../node_modules/@fontsource/inter/700.css");
+/* Indian scripts, for captions and chat text in those languages (Noto Sans). */
+@import url("../node_modules/@fontsource/noto-sans-devanagari/400.css");
+@import url("../node_modules/@fontsource/noto-sans-devanagari/500.css");
+@import url("../node_modules/@fontsource/noto-sans-devanagari/600.css");
+@import url("../node_modules/@fontsource/noto-sans-gurmukhi/400.css");
+@import url("../node_modules/@fontsource/noto-sans-gurmukhi/500.css");
+@import url("../node_modules/@fontsource/noto-sans-gurmukhi/600.css");
+@import url("../node_modules/@fontsource/noto-sans-gujarati/400.css");
+@import url("../node_modules/@fontsource/noto-sans-gujarati/500.css");
+@import url("../node_modules/@fontsource/noto-sans-gujarati/600.css");
+@import url("../node_modules/@fontsource/noto-sans-tamil/400.css");
+@import url("../node_modules/@fontsource/noto-sans-tamil/500.css");
+@import url("../node_modules/@fontsource/noto-sans-tamil/600.css");
+@import url("../node_modules/@fontsource/noto-sans-bengali/400.css");
+@import url("../node_modules/@fontsource/noto-sans-bengali/500.css");
+@import url("../node_modules/@fontsource/noto-sans-bengali/600.css");
+@import url("../node_modules/@fontsource/noto-sans-telugu/400.css");
+@import url("../node_modules/@fontsource/noto-sans-telugu/500.css");
+@import url("../node_modules/@fontsource/noto-sans-telugu/600.css");

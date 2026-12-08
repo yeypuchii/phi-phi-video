@@ -1,0 +1,167 @@
+{
+ "characters": [
+  {
+   "text": "M",
+   "start": 0.12,
+   "end": 0.18
+  },
+  {
+   "text": "y",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "text": " ",
+   "start": 0.24,
+   "end": 0.3
+  },
+  {
+   "text": "f",
+   "start": 0.3,
+   "end": 0.36
+  },
+  {
+   "text": "i",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "text": "r",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "text": "s",
+   "start": 0.48,
+   "end": 0.54
+  },
+  {
+   "text": "t",
+   "start": 0.54,
+   "end": 0.6
+  },
+  {
+   "text": " ",
+   "start": 0.6,
+   "end": 0.66
+  },
+  {
+   "text": "b",
+   "start": 0.66,
+   "end": 0.72
+  },
+  {
+   "text": "i",
+   "start": 0.72,
+   "end": 0.78
+  },
+  {
+   "text": "c",
+   "start": 0.78,
+   "end": 0.84
+  },
+  {
+   "text": "y",
+   "start": 0.84,
+   "end": 0.9
+  },
+  {
+   "text": "c",
+   "start": 0.9,
+   "end": 0.96
+  },
+  {
+   "text": "l",
+   "start": 0.96,
+   "end": 1.02
+  },
+  {
+   "text": "e",
+   "start": 1.02,
+   "end": 1.08
+  },
+  {
+   "text": " ",
+   "start": 1.08,
+   "end": 1.14
+  },
+  {
+   "text": "w",
+   "start": 1.14,
+   "end": 1.2
+  },
+  {
+   "text": "a",
+   "start": 1.2,
+   "end": 1.26
+  },
+  {
+   "text": "s",
+   "start": 1.26,
+   "end": 1.32
+  },
+  {
+   "text": " ",
+   "start": 1.32,
+   "end": 1.38
+  },
+  {
+   "text": "b",
+   "start": 1.38,
+   "end": 1.44
+  },
+  {
+   "text": "l",
+   "start": 1.44,
+   "end": 1.5
+  },
+  {
+   "text": "u",
+   "start": 1.5,
+   "end": 1.56
+  },
+  {
+   "text": "e",
+   "start": 1.56,
+   "end": 1.62
+  },
+  {
+   "text": ".",
+   "start": 1.62,
+   "end": 1.68
+  }
+ ],
+ "words": [
+  {
+   "text": "My",
+   "start": 0.12,
+   "end": 0.24,
+   "loss": 0.15
+  },
+  {
+   "text": "first",
+   "start": 0.3,
+   "end": 0.6,
+   "loss": 0.15
+  },
+  {
+   "text": "bicycle",
+   "start": 0.66,
+   "end": 1.08,
+   "loss": 0.15
+  },
+  {
+   "text": "was",
+   "start": 1.14,
+   "end": 1.32,
+   "loss": 0.15
+  },
+  {
+   "text": "blue.",
+   "start": 1.38,
+   "end": 1.68,
+   "loss": 0.15
+  }
+ ],
+ "loss": 0.15
+}

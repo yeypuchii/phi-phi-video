@@ -1,0 +1,17 @@
+{
+  "name": "phi-phi-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open video editing studio for AI agents: HTML pages rendered to video, with tools for the cut, the sound, the type, the motion and the B-roll.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/yeypuchii/phi-phi-video.git" },
+  "engines": { "node": ">=20.18.1" },
+  "scripts": {
+    "doctor": "sh tools/doctor.sh",
+    "check": "sh tools/check.sh",
+    "openedit": "openedit"
+  },
+  "devDependencies": {
+    "@veedstudio/openedit-cli": "0.4.0"
+  }
+}

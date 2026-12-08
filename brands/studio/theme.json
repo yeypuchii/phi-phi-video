@@ -1,0 +1,64 @@
+{
+  "name": "studio",
+  "about": "The example brand of phi-phi-video. The same values as web/theme.css, for tools that are not a web page: a desktop editor, an ASS subtitle file, a design tool. Copy this folder to make your own brand (docs/brands.md).",
+
+  "colors": {
+    "light":       { "hex": "#F4F1EC", "use": "All type over footage and on dark cards" },
+    "light86":     { "hex": "#F4F1EC", "alpha": 0.86, "use": "Translation lines, the second line of a name tag, eyebrows over footage" },
+    "light60":     { "hex": "#F4F1EC", "alpha": 0.60, "use": "Small print and the URL on a dark card" },
+    "accent":      { "hex": "#FF7A59", "use": "Over footage and on dark cards: a speaker label, one word in a line. One accent word in each frame at most." },
+    "accentDeep":  { "hex": "#C4492A", "use": "The accent on a paper card, large type only (60 px and more)" },
+    "ink":         { "hex": "#15171B", "use": "Type on a paper card" },
+    "graphite":    { "hex": "#2A2C30", "use": "Quoted words and lists on a paper card" },
+    "stone":       { "hex": "#6A665F", "use": "Eyebrows, small print and the URL on a paper card" },
+    "night":       { "hex": "#0F1114", "use": "The scrim, the shade and the halo behind type on footage; the dark edge of a dark card" },
+    "nightLight":  { "hex": "#262A31", "use": "The lit centre of a dark card" },
+    "paper":       { "hex": "#F3F0EA", "use": "The lit centre of a paper card" },
+    "paperEdge":   { "hex": "#DCD7CE", "use": "The corners of a paper card" }
+  },
+
+  "fonts": {
+    "subtitle":  { "family": "DM Sans", "weight": 500, "style": "normal" },
+    "quoted":    { "family": "Cormorant Garamond", "weight": 600, "style": "italic" },
+    "translation": { "family": "Cormorant Garamond", "weight": 500, "style": "italic" },
+    "lines":     { "family": "Playfair Display", "weight": 400, "style": "normal" },
+    "label":     { "family": "DM Sans", "weight": 500, "style": "uppercase, letter-spacing 0.24 em" },
+    "scripts": {
+      "Devanagari": "Tiro Devanagari Hindi 400",
+      "Bengali": "Noto Serif Bengali 500",
+      "Gurmukhi": "Noto Serif Gurmukhi 500",
+      "Gujarati": "Noto Serif Gujarati 500",
+      "Tamil": "Noto Serif Tamil 500",
+      "Telugu": "Noto Serif Telugu 500",
+      "note": "Indic scripts stay upright in an italic line. On the web they are at 92% size, so that they align with the Latin letters."
+    },
+    "licence": "SIL Open Font License 1.1 (web/fonts/OFL-*.txt)"
+  },
+
+  "canvases": {
+    "reel": {
+      "size": [1080, 1920], "use": "Reels, Stories, Shorts, vertical ads",
+      "margin": 96, "typeTop": 290, "typeBottom": 1238,
+      "safeZone": "Keep clear the top 269 px, the bottom 672 px and 65 px at each side. All type is in y 290–1238, so one file works as a Reel, a Story and an ad.",
+      "px": { "subtitle": 50, "quoted": 62, "translation": 46, "who": 22, "lines": 72, "linesSaid": 66, "eyebrow": 24, "name": 46, "nameSecond": 26, "small": 28, "logoLetters": 44 }
+    },
+    "feed": {
+      "size": [1080, 1350], "use": "Feed video and feed ads (4:5)",
+      "margin": 96, "typeTop": 100, "typeBottom": 1220,
+      "safeZone": "The profile grid cuts 34 px off each side (3:4).",
+      "px": { "subtitle": 46, "quoted": 58, "translation": 42, "who": 21, "lines": 68, "linesSaid": 62, "eyebrow": 24, "name": 44, "nameSecond": 25, "small": 27, "logoLetters": 44 }
+    },
+    "film": {
+      "size": [1920, 1080], "use": "YouTube, LinkedIn, a site, pitch films (16:9)",
+      "margin": 160, "subtitleBox": [240, 1680], "typeTop": 80, "typeBottom": 996,
+      "px": { "subtitle": 46, "quoted": 56, "translation": 40, "who": 20, "lines": 68, "linesSaid": 60, "eyebrow": 22, "name": 40, "nameSecond": 23, "small": 24, "logoLetters": 40 }
+    }
+  },
+
+  "subtitles": {
+    "maxLines": 2,
+    "charsPerLine": { "reel": 32, "feed": 32, "film": 44 },
+    "minSeconds": 0.8, "maxSeconds": 4.5, "tailSeconds": 0.25,
+    "punctuation": "Sentence case. No full stop at the end of a cue (keep ? ! …). Curly quotes and apostrophes."
+  }
+}

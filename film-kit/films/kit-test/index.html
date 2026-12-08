@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Film kit test page</title>
+<meta name="film-canvas" content="1920x1080">
+<meta name="film-stills-only" content="kit test page, never bundled or published">
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/kit.css">
+<style>
+  .kt{position:absolute;left:40px;top:28px;z-index:70;font:500 15px/1.5 var(--font-sans),sans-serif;color:var(--ink2);letter-spacing:.02em}
+  .kt b{font-weight:600;color:var(--deep)}
+  .kt.on-deep{color:color-mix(in srgb, var(--on-deep) 70%, transparent)}.kt.on-deep b{color:var(--on-deep)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

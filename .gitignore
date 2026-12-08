@@ -1,0 +1,61 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.open-edit-prefs.json
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+
+# Media and caches stay out of git: they are large, and each piece can build its renders again.
+# The pages, the scripts, the notes and the transcripts go in: they are the record of each edit.
+# /runs/ and /qa/ at the top are scratch folders of the open-edit CLI.
+/qa/
+/runs/
+/channels/*/*/footage/
+/channels/*/*/source/
+/channels/*/*/media/
+/channels/*/*/audio/
+/channels/*/*/qa/
+/channels/*/*/out/
+/channels/*/*/brand/
+/channels/*/*/transcripts/.started
+*.render/
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.mkv
+*.webm
+*.ogv
+*.wav
+*.m4a
+*.mp3
+*.mpeg
+*.aac
+*.part
+*.tmp
+
+# The example piece keeps its copy of the brand, so that it builds from a fresh clone.
+!/channels/demo-reel/00-hello/brand/
+
+# The prompt library is a clone of another repo (docs/prompt-library.md).
+/reference/
+
+# The generated films of the video-studio skill
+/output/
+
+# The content bank: git keeps the README. Your media, sheets, catalogue and index stay on your computer.
+/content-bank/*
+!/content-bank/README.md
+!/content-bank/NAMES.example.md
+!/content-bank/raw/
+/content-bank/raw/*
+!/content-bank/raw/.gitkeep
+/tools/.venv-bank/
+
+# The open-edit skill comes from the CLI package (sh tools/setup.sh copies it)
+/.claude/skills/open-edit/
+/.agents/skills/open-edit/

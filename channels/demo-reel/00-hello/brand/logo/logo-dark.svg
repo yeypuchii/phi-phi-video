@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60" role="img" aria-label="Studio">
+  <!-- The example logo of the brand "studio": two phi marks. Replace this file with your own logo. -->
+  <g fill="none" stroke="#15171B" stroke-width="5" stroke-linecap="round">
+    <circle cx="32" cy="30" r="16"/><line x1="32" y1="6" x2="32" y2="54"/>
+    <circle cx="88" cy="30" r="16"/><line x1="88" y1="6" x2="88" y2="54"/>
+  </g>
+  <circle cx="60" cy="46" r="4" fill="#C4492A"/>
+</svg>

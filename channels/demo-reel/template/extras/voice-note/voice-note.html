@@ -1,0 +1,96 @@
+<!--
+  The voice-note bar: a frosted bar at the top of the safe zone while a voice note plays. The accent dot beats
+  with the voice, the waveform is the shape of the full note and fills as it plays, the clock counts the seconds.
+  It uses the tokens of the brand (brand/theme.css).
+
+  To use it in a piece:
+    1. Put the note alone, cut to what the piece plays, in audio/voice.wav.
+    2. cp channels/demo-reel/template/extras/voice-note/wave.py channels/<channel>/<piece>/audio/
+       python3 -I channels/<channel>/<piece>/audio/wave.py   (writes channels/<channel>/<piece>/wave.js)
+    3. Paste the three parts below into index.html: the style into <style>, the markup inside #stage,
+       the script after the script of the page. Set VOICE_AT to the time in the piece where the note starts,
+       and call voiceNote(t) from Motion.on(t => ...).
+  It is the one pill shape on screen, and it holds no words.
+-->
+
+<!-- 1. style -->
+<style>
+  #vnote {
+    position: absolute; left: 120px; right: 120px; top: 300px; height: 148px; z-index: 900;
+    display: flex; align-items: center; gap: 28px; padding: 0 40px 0 28px;
+    border-radius: 74px; opacity: 0;
+    background: linear-gradient(120deg, rgba(38, 42, 49, .46), rgba(15, 17, 20, .58));
+    backdrop-filter: blur(24px) saturate(1.25); -webkit-backdrop-filter: blur(24px) saturate(1.25);
+    box-shadow: inset 0 1px 0 rgba(244, 241, 236, .10), 0 24px 60px rgba(15, 17, 20, .35);
+  }
+  .vn-dot { position: relative; flex: none; width: 92px; height: 92px; border-radius: 50%;
+    background: rgba(255, 122, 89, .14); display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .vn-dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 122, 89, .55); transform: scale(var(--ring, 1)); opacity: var(--ring-o, 0); }
+  .vn-dot i { display: block; width: 7px; border-radius: 4px; background: var(--pp-accent); height: 10px; }
+  .vn-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .vn-who { font: 500 24px/1 var(--pp-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--pp-accent);
+    white-space: nowrap; }
+  .vn-row { display: flex; align-items: center; gap: 22px; }
+  .vn-wave { position: relative; flex: 1; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .vn-wave i { display: block; width: 7px; border-radius: 4px; height: 10px; background: rgba(244, 241, 236, .3); }
+  .vn-wave i.on { background: rgba(244, 241, 236, .96); }
+  .vn-head { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+    background: var(--pp-light); box-shadow: 0 0 14px rgba(244, 241, 236, .55); }
+  .vn-time { flex: none; width: 64px; text-align: right; font: 500 24px/1 var(--pp-sans);
+    font-variant-numeric: tabular-nums; color: var(--pp-light-60); }
+</style>
+
+<!-- 2. markup, inside #stage -->
+<div id="vnote" aria-hidden="true">
+  <div class="vn-dot"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vn-body">
+    <div class="vn-who">Name, City</div>
+    <div class="vn-row"><div class="vn-wave"><b class="vn-head"></b></div><div class="vn-time">0:00</div></div>
+  </div>
+</div>
+
+<!-- 3. script -->
+<script src="wave.js"></script>
+<script>
+  const VOICE_AT = 7.2;                                   // reel time where the note starts
+  const vnClamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const vnEase = t => 1 - Math.pow(1 - t, 3);
+  const VN = { in: VOICE_AT - 0.2, out: VOICE_AT + WAVE.duration + 0.1 };
+  const vnote = document.getElementById('vnote');
+  const vnWave = vnote.querySelector('.vn-wave');
+  const vnHead = vnote.querySelector('.vn-head');
+  const vnBars = WAVE.bars.map(() => vnWave.insertBefore(document.createElement('i'), vnHead));
+  const vnDots = [...vnote.querySelectorAll('.vn-dot i')];
+  const DOT = [0.42, 1, 0.64, 0.9, 0.48];                 // the note's five bars, at rest
+  const level = t => {                                    // the loudness at time t (0..1), between frames
+    const f = (t - VOICE_AT) * WAVE.fps, i = Math.floor(f);
+    if (i < 0 || i >= WAVE.live.length - 1) return 0;
+    return WAVE.live[i] + (WAVE.live[i + 1] - WAVE.live[i]) * (f - i);
+  };
+  function voiceNote(t) {
+    const enter = vnEase(vnClamp((t - VN.in) / 0.5)), leave = vnClamp((t - VN.out) / 0.4);
+    vnote.style.opacity = enter * (1 - leave);
+    vnote.style.transform = `translateY(${-18 * (1 - enter)}px) scale(${1 - 0.03 * leave})`;
+    vnote.style.filter = enter < 1 ? `blur(${8 * (1 - enter)}px)` : 'none';
+    if (vnote.style.opacity == 0) return;
+    const p = vnClamp((t - VOICE_AT) / WAVE.duration), n = vnBars.length, at = p * n, lv = level(t);
+    vnBars.forEach((b, i) => {
+      const grow = vnEase(vnClamp((t - VN.in - 0.15 - i * 0.012) / 0.35));      // the bars draw in, left to right
+      const near = Math.exp(-((i + 0.5 - at) ** 2) / 4);                        // the bars at the playhead swell with the voice
+      b.style.height = `${Math.round(Math.min(60, (8 + 44 * WAVE.bars[i] * grow) * (1 + 0.4 * lv * near)))}px`;
+      b.classList.toggle('on', i + 0.5 <= at);
+    });
+    vnHead.style.left = `${(at / n) * 100}%`;
+    vnHead.style.opacity = vnClamp((t - VOICE_AT + 0.1) / 0.3);
+    vnDots.forEach((d, i) => {                                                  // the note beats with the voice
+      const v = level(t - i * 0.035);
+      d.style.height = `${Math.round(14 + 42 * DOT[i] * (0.35 + 0.65 * v))}px`;
+    });
+    vnote.querySelector('.vn-dot').style.setProperty('--ring', 1 + 0.22 * lv);
+    vnote.querySelector('.vn-dot').style.setProperty('--ring-o', 0.15 + 0.6 * lv);
+    const s = Math.floor(vnClamp(t - VOICE_AT, 0, WAVE.duration));
+    vnote.querySelector('.vn-time').textContent = `0:${String(s).padStart(2, '0')}`;
+  }
+  // in the page's script:  window.__seek = (t) => { lines(t); voiceNote(t); };
+</script>

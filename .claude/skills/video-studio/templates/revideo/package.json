@@ -1,0 +1,15 @@
+{
+  "name": "revideo-shot",
+  "private": true,
+  "type": "module",
+  "description": "One Revideo (the headless fork of Motion Canvas) shot. Copy this folder into <project>/motion/<shot>/, npm install, node render.mjs.",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": {
+    "@revideo/2d": "0.11.0",
+    "@revideo/core": "0.11.0",
+    "@revideo/ffmpeg": "0.11.0",
+    "@revideo/renderer": "0.11.0",
+    "@revideo/ui": "0.11.0",
+    "@revideo/vite-plugin": "0.11.0"
+  }
+}

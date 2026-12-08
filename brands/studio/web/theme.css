@@ -1,0 +1,429 @@
+/* theme.css: the text theme of the example brand "studio".
+   Subtitles, quoted voices, lines on the picture, name tags, title cards and the sign-off.
+
+   tools/new.sh copies brands/<brand>/web into each piece as brand/. Link it in the page:
+       <link rel="stylesheet" href="brand/theme.css">
+   The fonts, the grain and the logo load from this folder, so a render does not need the internet.
+   The rules are in brands/studio/README.md. To make your own brand, read docs/brands.md. */
+
+/* ---------- Fonts (all local, SIL Open Font License: fonts/OFL.txt) ---------- */
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/playfair-display-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/playfair-display-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: block; src: url(fonts/playfair-display-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: block; src: url(fonts/playfair-display-latin-ext-400-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500; font-display: block; src: url(fonts/playfair-display-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500; font-display: block; src: url(fonts/playfair-display-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: block; src: url(fonts/playfair-display-latin-500-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500; font-display: block; src: url(fonts/playfair-display-latin-ext-500-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: block; src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: block; src: url(fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: block; src: url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: block; src: url(fonts/cormorant-garamond-latin-ext-500-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: block; src: url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 600; font-display: block; src: url(fonts/cormorant-garamond-latin-ext-600-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/dm-sans-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/dm-sans-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; font-display: block; src: url(fonts/dm-sans-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; font-display: block; src: url(fonts/dm-sans-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 600; font-display: block; src: url(fonts/dm-sans-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 600; font-display: block; src: url(fonts/dm-sans-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Tiro Devanagari Hindi'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF; }
+@font-face { font-family: 'Tiro Devanagari Hindi'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/tiro-devanagari-hindi-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Tiro Devanagari Hindi'; font-style: normal; font-weight: 400; font-display: block; src: url(fonts/tiro-devanagari-hindi-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Studio Indic'; font-style: normal; font-weight: 300 700; font-display: block; size-adjust: 92%; src: url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format('woff2'); unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF; }
+@font-face { font-family: 'Studio Indic'; font-style: normal; font-weight: 300 700; font-display: block; size-adjust: 92%; src: url(fonts/noto-serif-bengali-bengali-500-normal.woff2) format('woff2'); unicode-range: U+0980-09FE; }
+@font-face { font-family: 'Studio Indic'; font-style: normal; font-weight: 300 700; font-display: block; size-adjust: 92%; src: url(fonts/noto-serif-gurmukhi-gurmukhi-500-normal.woff2) format('woff2'); unicode-range: U+0A01-0A76,U+262C; }
+@font-face { font-family: 'Studio Indic'; font-style: normal; font-weight: 300 700; font-display: block; size-adjust: 92%; src: url(fonts/noto-serif-gujarati-gujarati-500-normal.woff2) format('woff2'); unicode-range: U+0A80-0AFF; }
+@font-face { font-family: 'Studio Indic'; font-style: normal; font-weight: 300 700; font-display: block; size-adjust: 92%; src: url(fonts/noto-serif-tamil-tamil-500-normal.woff2) format('woff2'); unicode-range: U+0B82-0BFA; }
+@font-face { font-family: 'Studio Indic'; font-style: normal; font-weight: 300 700; font-display: block; size-adjust: 92%; src: url(fonts/noto-serif-telugu-telugu-500-normal.woff2) format('woff2'); unicode-range: U+0C00-0C7F; }
+
+/* ============================================================================
+   Tokens. Every size is in px on the real canvas. The canvas class sets the sizes.
+   ========================================================================== */
+:root {
+  --pp-light: #F4F1EC;          /* type over footage and on dark cards */
+  --pp-ink: #15171B;            /* type on paper cards */
+  --pp-accent: #FF7A59;         /* the accent over footage and on dark cards: one word, a rule, a name */
+  --pp-accent-deep: #C4492A;    /* the accent on paper cards, large type only */
+  --pp-graphite: #2A2C30;       /* quoted words and lists on paper */
+  --pp-stone: #6A665F;          /* eyebrows, small print and the URL on paper */
+  --pp-light-86: rgba(244, 241, 236, 0.86);
+  --pp-light-60: rgba(244, 241, 236, 0.60);
+  --pp-night: #0F1114;          /* the dark end of a dark card; also the scrim */
+  --pp-night-light: #262A31;    /* the lit centre of a dark card */
+  --pp-paper: #F3F0EA;          /* the lit centre of a paper card */
+  --pp-paper-edge: #DCD7CE;     /* the corners of a paper card */
+
+  --pp-display: 'Playfair Display', 'Studio Indic', Georgia, serif;
+  --pp-lyric: 'Cormorant Garamond', 'Studio Indic', Georgia, serif;
+  --pp-sans: 'DM Sans', 'Studio Indic', system-ui, sans-serif;
+
+  /* a soft halo keeps type legible over footage; it is not a visible drop shadow */
+  --pp-halo: 0 1px 2px rgba(15, 17, 20, 0.6), 0 0 10px rgba(15, 17, 20, 0.35), 0 0 28px rgba(15, 17, 20, 0.45);
+  --pp-shade: 0.5;              /* the soft pool behind type on footage; use 0.65 over white shirts and skies */
+
+  /* the calm motion */
+  --pp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pp-fade: 0.15s;             /* subtitles in and out */
+  --pp-rise: 0.45s;             /* written lines that arrive */
+}
+
+/* ============================================================================
+   Canvas. Put class="studio studio--reel" (or --feed, --film) on #stage.
+   ========================================================================== */
+.studio {
+  font-synthesis: none;         /* no false bold, and Indic scripts stay upright in italic lines */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-kerning: normal;
+  color: var(--pp-light);
+}
+.studio *, .studio *::before, .studio *::after { box-sizing: border-box; }
+
+/* 9:16 · 1080 × 1920 · Reels, Stories, Shorts, vertical ads.
+   All type stays in the ad safe zone, y 290–1238. Thus one file works on each platform. */
+.studio--reel {
+  width: 1080px; height: 1920px;
+  --pp-margin: 96px;
+  --pp-top: 290px;              /* the highest line of type starts here */
+  --pp-bottom: 682px;           /* the lowest line of type ends here, from the bottom edge (y 1238) */
+  --pp-subtitle: 50px;
+  --pp-said: 62px;
+  --pp-english: 46px;
+  --pp-who: 22px;
+  --pp-lines: 72px;
+  --pp-lines-said: 66px;
+  --pp-eyebrow: 24px;
+  --pp-name: 46px;
+  --pp-name-what: 26px;
+  --pp-small: 28px;
+  --pp-logo-cap: 44px;          /* the letter height of the logo */
+  --pp-scrim: 1150px;
+}
+
+/* 4:5 · 1080 × 1350 · feed video and feed ads. Type box 96, 100, 888 × 1150. */
+.studio--feed {
+  width: 1080px; height: 1350px;
+  --pp-margin: 96px;
+  --pp-top: 100px;
+  --pp-bottom: 130px;
+  --pp-subtitle: 46px;
+  --pp-said: 58px;
+  --pp-english: 42px;
+  --pp-who: 21px;
+  --pp-lines: 68px;
+  --pp-lines-said: 62px;
+  --pp-eyebrow: 24px;
+  --pp-name: 44px;
+  --pp-name-what: 25px;
+  --pp-small: 27px;
+  --pp-logo-cap: 44px;
+  --pp-scrim: 720px;
+}
+
+/* 16:9 · 1920 × 1080 · YouTube, LinkedIn, a site, pitch films. */
+.studio--film {
+  width: 1920px; height: 1080px;
+  --pp-margin: 160px;
+  --pp-top: 80px;
+  --pp-bottom: 84px;
+  --pp-subtitle: 46px;
+  --pp-said: 56px;
+  --pp-english: 40px;
+  --pp-who: 20px;
+  --pp-lines: 68px;
+  --pp-lines-said: 60px;
+  --pp-eyebrow: 22px;
+  --pp-name: 40px;
+  --pp-name-what: 23px;
+  --pp-small: 24px;
+  --pp-logo-cap: 40px;
+  --pp-scrim: 520px;
+}
+
+/* ============================================================================
+   Scrim: the dark shade under type on footage.
+   ========================================================================== */
+.pp-scrim {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--pp-scrim);
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(15, 17, 20, 0) 0%,
+    rgba(15, 17, 20, 0.52) 40%,
+    rgba(15, 17, 20, 0.76) 100%);
+}
+.pp-scrim--soft { opacity: 0.7; }
+.pp-scrim--top {
+  top: 0; bottom: auto;
+  background: linear-gradient(to top,
+    rgba(15, 17, 20, 0) 0%,
+    rgba(15, 17, 20, 0.42) 45%,
+    rgba(15, 17, 20, 0.62) 100%);
+}
+
+/* The shade: a soft pool behind each block of type on footage. It has no edge and it is not a box.
+   It keeps light type legible over a white shirt or a sky. */
+.pp-subtitle, .pp-voice, .pp-lines, .pp-name { isolation: isolate; }
+.pp-subtitle::after, .pp-voice::after, .pp-lines::after, .pp-name::after {
+  content: ""; position: absolute; inset: -70px -110px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side,
+    rgba(15, 17, 20, var(--pp-shade)) 0%,
+    rgba(15, 17, 20, calc(var(--pp-shade) * 0.55)) 55%,
+    rgba(15, 17, 20, 0) 100%);
+}
+.pp-card .pp-subtitle::after, .pp-card .pp-voice::after, .pp-card .pp-lines::after, .pp-card .pp-name::after,
+.pp-box > *::after { display: none; }
+
+/* ============================================================================
+   1 · Subtitle. A person who talks to camera or over the picture, or a narrator.
+   ========================================================================== */
+.pp-subtitle {
+  position: absolute;
+  left: var(--pp-margin); right: var(--pp-margin);
+  bottom: var(--pp-bottom);
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font: 500 var(--pp-subtitle)/1.3 var(--pp-sans);
+  letter-spacing: 0.002em;
+  color: var(--pp-light);
+  text-shadow: var(--pp-halo);
+}
+
+/* ============================================================================
+   2 · A quoted voice. An interview, a voice note, a call. The words in the
+   language and the script of the speaker, with a translation below.
+   ========================================================================== */
+.pp-voice {
+  position: absolute;
+  left: var(--pp-margin); right: var(--pp-margin);
+  bottom: var(--pp-bottom);
+  text-align: center;
+  color: var(--pp-light);
+  text-shadow: var(--pp-halo);
+}
+.pp-voice__who {
+  display: flex; align-items: center; justify-content: center;
+  gap: calc(var(--pp-who) * 0.6);
+  margin: 0 0 calc(var(--pp-who) * 0.75);
+  font: 500 var(--pp-who)/1 var(--pp-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pp-accent);
+  text-shadow: 0 1px 2px rgba(15, 17, 20, 0.6), 0 0 14px rgba(15, 17, 20, 0.5);
+}
+.pp-voice__said {
+  margin: 0;
+  text-wrap: balance;
+  font: italic 600 var(--pp-said)/1.22 var(--pp-lyric);
+  color: var(--pp-light);
+}
+.pp-voice__said em { font-style: italic; font-weight: 600; color: var(--pp-accent); }
+.pp-voice__english {
+  margin: calc(var(--pp-english) * 0.32) 0 0;
+  text-wrap: balance;
+  font: italic 500 var(--pp-english)/1.28 var(--pp-lyric);
+  color: var(--pp-light-86);
+}
+.studio--film .pp-voice, .studio--film .pp-subtitle { left: 240px; right: 240px; }
+
+/* A small accent dot before the name of a quoted voice */
+.pp-note {
+  display: inline-block; flex: none;
+  width: calc(var(--pp-who) * 0.6); height: calc(var(--pp-who) * 0.6);
+  border-radius: 50%; background: var(--pp-accent);
+}
+
+/* ============================================================================
+   3 · Lines. Words written on the picture: a hook, a story beat, a title.
+   <em> on ONE word gives it the accent colour.
+   ========================================================================== */
+.pp-lines {
+  position: absolute;
+  left: var(--pp-margin); right: var(--pp-margin);
+  bottom: var(--pp-bottom);
+  margin: 0; padding: 0; list-style: none;
+  font: 400 var(--pp-lines)/1.1 var(--pp-display);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+  color: var(--pp-light);
+  text-shadow: var(--pp-halo);
+}
+.pp-lines > * { margin: 0; }
+.pp-lines em { font-style: normal; color: var(--pp-accent); }
+/* Lines that a person said (a quoted line, a list of questions) */
+.pp-lines--said {
+  font: italic 600 var(--pp-lines-said)/1.24 var(--pp-lyric);
+  letter-spacing: 0;
+}
+.pp-lines--said em { font-weight: 600; }
+.pp-lines--top { bottom: auto; top: var(--pp-top); }
+.pp-lines--center { text-align: center; }
+
+/* ============================================================================
+   4 · Eyebrow and small print
+   ========================================================================== */
+.pp-eyebrow {
+  margin: 0 0 calc(var(--pp-eyebrow) * 1.1);
+  font: 500 var(--pp-eyebrow)/1.5 var(--pp-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pp-light-86);
+  text-shadow: 0 1px 2px rgba(15, 17, 20, 0.55);
+}
+.pp-small {
+  font: 400 var(--pp-small)/1.4 var(--pp-sans);
+  color: var(--pp-light-86);
+}
+
+/* ============================================================================
+   5 · Name tag: the person on screen. A short accent rule, the name, one line below.
+   ========================================================================== */
+.pp-name {
+  position: absolute;
+  left: var(--pp-margin);
+  bottom: calc(var(--pp-bottom) + var(--pp-subtitle) * 3);   /* above a subtitle of two lines */
+  text-shadow: var(--pp-halo);
+}
+.pp-name--top { bottom: auto; top: var(--pp-top); }
+.pp-name::before {
+  content: ""; display: block;
+  width: 64px; height: 2px; margin-bottom: calc(var(--pp-name) * 0.5);
+  background: linear-gradient(to right, var(--pp-accent), rgba(255, 122, 89, 0));
+}
+.pp-name__who {
+  display: block;
+  font: italic 400 var(--pp-name)/1.1 var(--pp-display);
+  color: var(--pp-light);
+}
+.pp-name__what {
+  display: block; margin-top: calc(var(--pp-name-what) * 0.45);
+  font: 400 var(--pp-name-what)/1.35 var(--pp-sans);
+  color: var(--pp-light-86);
+}
+
+/* ============================================================================
+   6 · Cards: full-frame grounds for titles and the end card.
+   A dark card or a paper card, with a soft light from the upper left and fine grain.
+   ========================================================================== */
+.pp-card {
+  position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(circle at 42% 36%, var(--pp-night-light) 0%, var(--pp-night) 75%);
+  color: var(--pp-light);
+}
+.pp-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: url(grain.png) repeat; background-size: 256px 256px;
+  mix-blend-mode: overlay; opacity: 0.07;
+}
+.pp-card--paper {
+  background: radial-gradient(circle at 42% 36%, var(--pp-paper) 0%, var(--pp-paper-edge) 75%);
+  color: var(--pp-ink);
+}
+.pp-card--paper::after { opacity: 0.05; }
+/* type on a card has no halo */
+.pp-card .pp-lines, .pp-card .pp-voice, .pp-card .pp-subtitle, .pp-card .pp-name,
+.pp-card .pp-eyebrow, .pp-card .pp-voice__who { text-shadow: none; }
+/* on paper, the colours change */
+.pp-card--paper .pp-lines, .pp-card--paper .pp-name__who, .pp-card--paper .pp-subtitle { color: var(--pp-ink); }
+.pp-card--paper .pp-lines em { color: var(--pp-accent-deep); }
+.pp-card--paper .pp-lines--said, .pp-card--paper .pp-voice__said { color: var(--pp-graphite); }
+.pp-card--paper .pp-voice__said em { color: var(--pp-graphite); font-weight: 600; }
+.pp-card--paper .pp-voice__english,
+.pp-card--paper .pp-eyebrow, .pp-card--paper .pp-small, .pp-card--paper .pp-name__what { color: var(--pp-stone); }
+.pp-card--paper .pp-voice__who { color: var(--pp-stone); }
+.pp-card--paper .pp-note { background: var(--pp-accent-deep); }
+.pp-card--paper .pp-name--top { bottom: auto; top: var(--pp-top); }
+.pp-card--paper .pp-name::before { background: linear-gradient(to right, var(--pp-accent-deep), rgba(196, 73, 42, 0)); }
+/* on a dark card, small text is at 60% */
+.pp-card:not(.pp-card--paper) .pp-eyebrow,
+.pp-card:not(.pp-card--paper) .pp-small { color: var(--pp-light-60); }
+
+/* The type box of a title card: all of it in the safe zone */
+.pp-box {
+  position: absolute;
+  left: var(--pp-margin); right: var(--pp-margin);
+  top: var(--pp-top); bottom: var(--pp-bottom);
+  display: flex; flex-direction: column;
+}
+.pp-box > .pp-lines, .pp-box > .pp-voice, .pp-box > .pp-subtitle, .pp-box > .pp-name {
+  position: static;
+}
+
+/* ============================================================================
+   7 · The logo. Always from its file, never typed in a font.
+   <img class="pp-logo" src="brand/logo/logo-light.svg" alt="Studio"> on a dark card or footage,
+   logo-dark.svg on paper. The file is 1.5 × the letter height.
+   ========================================================================== */
+.pp-logo {
+  display: block;
+  height: calc(var(--pp-logo-cap) * 1.5);
+  width: auto;
+}
+
+/* ============================================================================
+   8 · Sign-off: the end card. A mark, a line, the logo, the URL.
+   ========================================================================== */
+.pp-signoff {
+  position: absolute;
+  left: var(--pp-margin); right: var(--pp-margin);
+  top: var(--pp-top); bottom: var(--pp-bottom);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.pp-signoff__mark {
+  font: italic 400 calc(var(--pp-lines) * 3.3)/0.9 var(--pp-display);
+  color: var(--pp-accent);
+}
+.pp-signoff__q {
+  margin-top: calc(var(--pp-lines) * 0.25);
+  font: 400 calc(var(--pp-lines) * 1.32)/1.1 var(--pp-display);
+  color: var(--pp-light);
+}
+.pp-signoff__gloss {
+  margin-top: calc(var(--pp-lines) * 0.2);
+  font: italic 500 calc(var(--pp-english) * 1.2)/1.3 var(--pp-lyric);
+  color: var(--pp-light-60);
+}
+.pp-signoff__line {
+  margin-top: calc(var(--pp-lines) * 2.6);
+  font: 400 var(--pp-small)/1.4 var(--pp-sans);
+  color: var(--pp-light-86);
+}
+.pp-signoff .pp-logo { margin-top: calc(var(--pp-logo-cap) * 0.9); }
+.pp-signoff__url {
+  margin-top: calc(var(--pp-logo-cap) * 0.45);
+  font: 400 var(--pp-small)/1 var(--pp-sans);
+  color: var(--pp-light-60);
+}
+.pp-card--paper .pp-signoff__mark { color: var(--pp-accent-deep); }
+.pp-card--paper .pp-signoff__q { color: var(--pp-ink); }
+.pp-card--paper .pp-signoff__gloss, .pp-card--paper .pp-signoff__url { color: var(--pp-stone); }
+.pp-card--paper .pp-signoff__line { color: var(--pp-graphite); }
+.studio--film .pp-signoff__line { margin-top: calc(var(--pp-lines) * 1.2); }
+
+/* ============================================================================
+   The calm motion, for a piece whose brief asks for it. The default motion is
+   the expressive motion of motion.js. The renderer drives CSS animations from
+   the clock of the video, so write the times as seconds on the element.
+
+   A subtitle or a voice line, on screen from --in to --out:
+     <p class="pp-subtitle pp-cue" style="--in:1.92s; --out:3.92s">…</p>
+   An element that arrives at --at and stays (lines, titles, the end card):
+     <li class="pp-rise" style="--at:6.36s">…</li>
+   ========================================================================== */
+.pp-cue {
+  animation:
+    pp-in var(--pp-fade) linear var(--in, 0s) both,
+    pp-out var(--pp-fade) linear calc(var(--out, 9999s) - var(--pp-fade)) forwards;
+}
+.pp-rise { animation: pp-rise var(--pp-rise) var(--pp-ease) var(--at, 0s) both; }
+.pp-fade { animation: pp-in 0.6s ease-out var(--at, 0s) both; }
+.pp-fade-out { animation: pp-out 0.4s ease-in var(--at, 0s) forwards; }
+
+@keyframes pp-in   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pp-out  { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pp-rise {
+  from { opacity: 0; transform: translateY(22px); filter: blur(6px); }
+  to   { opacity: 1; transform: none;             filter: blur(0); }
+}

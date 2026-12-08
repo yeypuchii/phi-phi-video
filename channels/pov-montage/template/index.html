@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  POV montage Reel "{{TITLE}}" · for {{DATE}}.
+  The look of this channel: footage edge to edge, one hook line in Gelasio, white with a soft
+  shadow and no box, in the upper fifth of the frame; it cuts off on the drop. The music is added in the Instagram
+  app, so the render can be silent (leave SOUND empty in prep.py).
+  Footage: media/cut.mp4, made by prep.py from footage/ (build.sh runs everything).
+  Motion: the one in the table of NOTES.md. motion.js is loaded, so the data- attributes of the expressive motion
+  work here too (the list is at the top of motion.js), for example data-split="words" data-at="0" on the hook.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* The hook line: small serif, centred in the upper fifth, no box */
+  .hook {
+    position: absolute; left: 0; right: 0; top: 368px; opacity: 0;
+    text-align: center; color: #fff;
+    font: 400 38px/55px 'Gelasio', serif;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+  }
+  .hook .emoji { font-family: 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size: 36px; text-shadow: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- every shot, joined by prep.py; the renderer plays it from frame 0 -->
+  <video id="cut" src="media/cut.mp4" muted playsinline preload="auto"></video>
+
+  <!-- on screen from data-in to data-out (s), on and off on the frame -->
+  <div class="hook" data-in="0" data-out="5">POV: the line that makes them stay<br><span class="emoji">✨</span></div>
+</div>
+
+<script src="motion.js"></script>
+<script>
+  const FPS = 30;
+  Motion.on(t => {
+    const f = Math.round(t * FPS);
+    for (const el of document.querySelectorAll('[data-in]'))
+      el.style.opacity = f >= Math.round(+el.dataset.in * FPS) && f < Math.round(+el.dataset.out * FPS) ? 1 : 0;
+  });
+</script>
+</body>
+</html>
