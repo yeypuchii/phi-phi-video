@@ -17,8 +17,15 @@ set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VENV="$ROOT/tools/.venv-bank"
 if [ "${1:-}" = "setup" ]; then
-  command -v uv >/dev/null || { echo "uv is missing. Install it: brew install uv"; exit 1; }
-  command -v ffmpeg >/dev/null || { echo "ffmpeg is missing. Install it: brew install ffmpeg"; exit 1; }
+if ! command -v uv >/dev/null; then
+  echo "uv is missing. Install it using your package manager or https://docs.astral.sh/uv/."
+  exit 1
+fi
+
+if ! command -v ffmpeg >/dev/null; then
+    echo "ffmpeg is missing. Install it using your package manager."
+    exit 1
+fi
   [ -x "$VENV/bin/python" ] || uv venv -q --python 3.12 "$VENV"
   VIRTUAL_ENV="$VENV" uv pip install -q -r "$ROOT/tools/bank-requirements.txt"
 fi
